@@ -1,0 +1,1932 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhishLab AI — Цифровой детектив</title><meta name="theme-color" content="#5845a3">
+<style>
+:root{--bg:#f1f5f6;--panel:#fff;--ink:#152d38;--muted:#536b78;--line:#d9e5e8;--accent:#087b72;--good:#13744b;--bad:#ae3d32;--nav:#133540;--wash:#e6f4f0;--orange:#f3e8cf}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}button,select,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:10px 15px;font-weight:650}button.primary{background:var(--accent);border-color:var(--accent);color:white}button:hover:not(:disabled){filter:brightness(.94)}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #c79329;outline-offset:2px}header{background:var(--nav);color:white;padding:22px max(18px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header small{color:#a9c5c8;display:block}header strong{font-size:24px;letter-spacing:-.6px}header button{background:transparent;color:white;border-color:#66838b}main{max-width:1120px;margin:auto;padding:20px 18px 40px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 20px}.step{padding:12px 8px;text-align:left;font-size:14px;display:flex;gap:8px;align-items:center}.step span{border-radius:50%;width:26px;height:26px;flex:none;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-size:13px}.step[aria-current=step]{border-color:var(--accent);background:var(--wash);color:var(--accent)}.step.done span{background:var(--accent);color:white}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:14px 0}.eyebrow{text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--accent)}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:8px 0 12px;letter-spacing:-.7px}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}p{margin:8px 0 14px}.muted{color:var(--muted)}.note{background:var(--wash);border-left:4px solid var(--accent);padding:12px 15px;border-radius:6px;margin:16px 0}.warning{background:#fff5e2;border-left:4px solid #ab7929;padding:12px 15px;border-radius:6px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.message{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff;display:flex;flex-direction:column;gap:8px}.message p{margin:0;flex:1}.tag{display:inline-flex;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:700;background:#edf2f4;color:var(--muted);align-self:flex-start}.tag.good,.good{color:var(--good)}.tag.bad,.bad{color:var(--bad)}.tag.good{background:#e6f4e9}.tag.bad{background:#fae8e5}.choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.choices button{flex:1;font-size:14px;padding:8px}.choices button[aria-pressed=true]{background:var(--wash);border:2px solid var(--accent);padding:7px;color:var(--accent)}.feedback{font-size:14px}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}.actionright{margin-left:auto}label{display:block;font-weight:650;margin:8px 0}textarea,input[type=text]{width:100%;border:1px solid #b4c8cd;padding:10px;border-radius:8px;color:var(--ink);background:white}textarea{resize:vertical;min-height:85px}fieldset{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:12px 16px}legend{font-weight:700}fieldset label{font-weight:400;display:flex;align-items:center;gap:8px}input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;height:18px;flex:none}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;margin:15px 0}.stat{border:1px solid var(--line);border-radius:10px;padding:14px}.stat b{display:block;font-size:28px;line-height:1.2}.stat small{color:var(--muted)}.tablewrap{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f4;color:#36535e}td.num,th.num{text-align:center;white-space:nowrap}.bar{height:16px;border-radius:8px;background:#e2e9eb;overflow:hidden;margin:5px 0 14px}.bar span{display:block;height:100%;background:var(--accent);border-radius:8px}.meter{display:flex;gap:12px;align-items:center}.meter .bar{flex:1;margin:0}.status{font-size:14px;color:var(--muted);min-height:22px}.mini{font-size:13px}.network{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#edf3f4;padding:16px;border-radius:12px}.network .block{background:white;border:1px solid var(--line);border-radius:9px;padding:12px;text-align:center;min-width:100px}.network strong{display:block;font-size:24px}.network .arrow{font-size:24px;color:var(--accent)}details{margin:15px 0;border:1px solid var(--line);padding:14px;border-radius:10px;background:white}summary{cursor:pointer;font-weight:700}.teacher{font-size:14px}.print-only{display:none}footer{text-align:center;color:var(--muted);font-size:12px;margin:20px}button{touch-action:manipulation}@media(max-width:700px){.steps{grid-template-columns:repeat(5,1fr);gap:4px}.step{justify-content:center;padding:8px 2px}.step em{display:none}.panel{padding:16px}.network .arrow{font-size:18px}.grid{grid-template-columns:1fr}header{padding:18px}th,td{padding:7px 5px}}@media print{body{background:white}.steps,header button,.actions,details,footer,.no-print{display:none!important}header{background:white;color:black;padding:0}header small{color:#333}main{padding:0}.panel{border:0;padding:0}.print-only{display:block}.tablewrap{overflow:visible}table{font-size:11px}.stat{break-inside:avoid}.bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Interactive laboratory and local mentor */
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.workarea{min-width:0}.mentor{position:sticky;top:14px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #1535400a}.mentorhead{padding:16px;background:#133540;color:white;display:flex;gap:12px;align-items:center}.mentorhead strong{display:block;font-size:19px}.mentorhead small{display:block;color:#a9c5c8;font-size:12px}.avatar{width:58px;height:58px;flex:none}.mentorbody{padding:14px}.mentorstage{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);font-weight:750}.chatlog{max-height:250px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0;scrollbar-width:thin}.bubble{font-size:14px;padding:10px 12px;border-radius:12px;background:#edf3f4;overflow-wrap:anywhere}.bubble.user{background:#e3f4eb;align-self:flex-end;max-width:95%}.bubble small{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}.quick{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.quick button{padding:6px 8px;font-size:12px;color:var(--accent);font-weight:650}.ask{display:flex;gap:6px}.ask input{min-width:0;font-size:14px}.ask button{padding:8px 10px}.mentorfoot{font-size:11px;color:var(--muted);margin:10px 0 0}.progressline{height:8px;border-radius:10px;background:#dfe9e9;overflow:hidden;margin:6px 0 14px}.progressline span{height:100%;display:block;background:var(--accent);transition:width .25s}.explore{background:#f5f9f8;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}.explore select{max-width:100%;width:100%;padding:8px;border-radius:8px;border:1px solid #a8c4c6;background:white;color:var(--ink)}.featurechips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{border-radius:7px;padding:5px 8px;font-size:13px;background:#e8edef;color:#536b78}.chip.on{background:#d2eee2;color:#095744;font-weight:700}.inspect-btn{font-size:12px;padding:6px 9px;align-self:flex-start;color:var(--accent)}.inspect-panel{padding:8px;border-top:1px dashed var(--line)}.inspect-panel p{font-size:12px;color:var(--muted)}.learnbox{border:1px solid var(--line);border-radius:12px;background:#f6faf9;padding:14px;margin:14px 0}.learnbox progress{width:100%;height:14px;accent-color:var(--accent)}.lossgraph{width:100%;max-height:150px;display:block}.losscontrols{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.losscontrols input{flex:1;min-width:100px;accent-color:var(--accent)}.modeltest{margin-top:12px}.matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.matrix button{padding:10px;text-align:left;font-size:13px;min-width:0}.matrix button strong{display:block;font-size:24px}.matrix button.ok{background:#e4f3ec;border-color:#bddece}.matrix button.err{background:#fcebe6;border-color:#ead0ca}.matrix button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}.filter-result{font-size:13px;margin:8px 0}.hintcount{font-size:12px;color:var(--muted)}.mobilementor{display:none}.pulse-eye{animation:blink 6s infinite;transform-origin:center}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}@media(prefers-reduced-motion:reduce){.pulse-eye{animation:none}.progressline span{transition:none}}@media(max-width:900px){.shell{grid-template-columns:1fr}.mentor{position:static;grid-row:1}.mobilementor{display:block}.mentorbody{display:none}.mentor.open .mentorbody{display:block}.mentorhead{padding:12px}.avatar{width:42px;height:42px}.chatlog{max-height:220px}.steps{margin-top:10px}}@media print{.mentor,.progressline,.inspect-btn,.inspect-panel,.explore,.learnbox,.modeltest,.no-print{display:none!important}.shell{display:block}}
+
+/* Cartoon laboratory — bold outlines, warm pastel surfaces, original illustrations */
+:root{--bg:#f5f2fc;--panel:#fffefa;--ink:#30274d;--muted:#695e80;--line:#d8cdea;--accent:#6951b9;--good:#13744b;--bad:#a63c48;--nav:#49358b;--wash:#eee8ff;--orange:#fff1d7;--outline:#372a60;--shadow:#c9b8e7}
+body{background-color:var(--bg);background-image:radial-gradient(#d6caef 1px,transparent 1px);background-size:24px 24px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#49358b;border-bottom:4px solid var(--outline);padding:20px max(18px,calc((100% - 1100px)/2));gap:12px}
+header strong{font-size:27px;font-weight:850;letter-spacing:-1px}header small{color:#e3d8ff}
+.brand{display:flex;gap:12px;align-items:center}.brand-logo{width:54px;height:54px;flex:none;filter:drop-shadow(0 3px 0 #30215d)}
+.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.edition{background:#fbd66e;border:2px solid #30215d;color:#39275c;padding:6px 11px;font-size:12px;border-radius:20px;font-weight:800;transform:rotate(-2deg)}
+header button{border:2px solid #c9b5ff;background:#5e49a5;padding:9px 14px;border-radius:12px;box-shadow:0 3px 0 #30215d}
+main{max-width:1190px}.shell{grid-template-columns:minmax(0,1fr) 325px;gap:20px}
+.panel{border:2px solid var(--outline);border-radius:23px;box-shadow:4px 5px 0 var(--shadow);padding:24px;margin-top:0}
+.steps{gap:7px;margin-bottom:13px}.step{border:2px solid #ccbee9;border-radius:13px;background:#fffefa;box-shadow:0 3px 0 #d0c2e7;padding:11px 8px;gap:6px;transition:transform .12s}
+.step span{font-weight:850;background:#ece5fd;border:1px solid #c7b9e8;color:#4c338a;box-shadow:0 2px 0 #d2c2ed}
+.step[aria-current=step]{border:2px solid var(--outline);background:#fbd66e;color:#372a60;box-shadow:0 3px 0 #ad8d4a}.step[aria-current=step] span{background:#fff8dc;border:1px solid #d4ac4d}
+.step.done{background:#e5f5eb;border-color:#a2d6b1}.step.done span{background:#1d8761;border:1px solid #16744d;color:#fff;box-shadow:0 2px 0 #a1d5b1}
+.progressline{height:11px;border:1px solid #cbbbe8;background:#e6def2;margin-bottom:22px}.progressline span{background:linear-gradient(90deg,#8568d8,#5cbda6)}
+.mission-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:14px;align-items:center;margin:-9px -9px 20px;border:2px solid var(--outline);border-radius:17px;background:#eee8ff;padding:17px;overflow:hidden}
+.mission-hero[data-stage="0"]{background:#fff2ce}.mission-hero[data-stage="1"]{background:#e9e3ff}.mission-hero[data-stage="2"]{background:#dff3eb}.mission-hero[data-stage="3"]{background:#e1efff}.mission-hero[data-stage="4"]{background:#fce7db}
+.mission-hero h1{font-size:clamp(24px,3.2vw,34px);font-weight:850;letter-spacing:-.8px;line-height:1.15;margin:12px 0 8px}.mission-hero p{margin:0;font-size:14px;color:#514667}.eyebrow{display:inline-block;color:#49358b;background:#fffdf7;border:1px solid #7967b3;border-radius:20px;padding:4px 10px;letter-spacing:.6px}
+.mission-art{width:100%;max-width:138px;justify-self:center;overflow:visible}.mission-art .spark{transform-box:fill-box;transform-origin:center;animation:sparkle .65s ease-out both}@keyframes sparkle{from{transform:scale(.4) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.message{border:2px solid #cdbce9;border-radius:17px;box-shadow:0 3px 0 #e8def5;padding:14px;gap:10px;background:#fff}
+.message:has(button[aria-pressed=true]){background:#fbf8ff;border-color:#8672c9}.tag{border:1px solid #d9c9f4;background:#f2eaff;color:#614d93;font-weight:800;padding:4px 9px;border-radius:9px}.message .tag:before{content:"✉";margin-right:6px;font-size:14px}
+button{border:2px solid #d1c2ed;border-radius:12px;box-shadow:0 2px 0 #e1d6f2;transition:transform .12s,background .12s}.choices button{padding:8px 7px;font-size:13px;box-shadow:0 2px 0 #e1d6f2}.choices button[aria-pressed=true]{background:#e9e1ff;color:#4e3693;border:2px solid #6951b9;padding:8px 7px;box-shadow:0 2px 0 #bba7ee}
+button.primary{background:#6951b9;border:2px solid #49358b;color:white;box-shadow:0 3px 0 #49358b;font-weight:800}button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #c9b8e7}button:disabled{cursor:not-allowed;opacity:.49;box-shadow:none}
+.note,.warning{border:2px solid #cdbce9;border-left:6px solid #8a74ca;background:#f3ecff;border-radius:12px}.warning{background:#fff2d7;border-color:#e8c879;border-left-color:#b58738}.note b{color:#49358b}
+.stat{background:#fffdf8;border:2px solid #d7c8f0;border-radius:15px;box-shadow:0 3px 0 #eadff5}.stat b{font-weight:850}.explore,.learnbox{background:#f7f3ff;border:2px solid #cdbce9;border-radius:15px}.network{background:#eee7fc;border:2px solid #d0bee9}.network .block{border:2px solid #bfade7;border-radius:13px;box-shadow:0 3px 0 #d3c1ef}.network .arrow{color:#6951b9}
+textarea,input[type=text],select{border:2px solid #c9b9e7;border-radius:11px;color:var(--ink)}.chip.on{background:#dff2e5;color:#176345;border:1px solid #b4dfc4}.chip:not(.on){border:1px solid #dae0e9}.matrix button{border-width:2px;border-radius:12px}
+.mentor{border:2px solid var(--outline);border-radius:23px;box-shadow:4px 5px 0 var(--shadow);background:#fffefa}
+.mentorhead{background:#e8dfff;color:#38265f;padding:14px 13px;border-bottom:2px solid #bda9e5;gap:9px;min-height:110px;position:relative;overflow:hidden}
+.mentorhead:after{content:"";width:70px;height:70px;border-radius:50%;background:#fbd66e;position:absolute;right:-28px;top:-32px;opacity:.7;pointer-events:none}
+.mentorhead strong{font-size:24px;font-weight:850;letter-spacing:-.6px}.mentorhead small{color:#65537f;font-size:12px}
+.avatar{width:95px;height:95px;overflow:visible;filter:drop-shadow(0 3px 0 #bda9e5)}.avatar .robot-body{transform-origin:50% 60%;animation:robot-in .5s cubic-bezier(.2,.9,.4,1.25) both}@keyframes robot-in{from{transform:translateY(7px) rotate(-4deg);opacity:.5}to{transform:translateY(0) rotate(0);opacity:1}}
+.mentor[data-mood="curious"] .robot-eye{fill:#8c79ff}.mentor[data-mood="work"] .robot-eye{fill:#ffc362}.mentor[data-mood="happy"] .robot-eye{fill:#88e5c9}
+.mentorbody{padding:15px}.mentorstage{color:#6a51a9;font-weight:850}.chatlog{max-height:245px}
+.bubble{background:#f1eaff;border:1px solid #dbccf7;border-radius:13px 13px 13px 3px;color:#382b58}.bubble.user{background:#e0f2e6;border:1px solid #bbe2c9;border-radius:13px 13px 3px 13px}
+.bubble small{font-weight:750}.quick button{background:#fff8e2;border:1px solid #e7d08a;box-shadow:0 2px 0 #efdfad;color:#634b20;line-height:1.3;font-size:12px}.ask input{font-size:13px}.ask .primary{padding:6px 12px}.mentorfoot,.hintcount{color:#77698d}
+.mentor-toggle{background:#6951b9!important;color:white!important;border-color:#49358b!important}
+footer{color:#6c5d85;background:#fffefa;border:1px solid #d9ccec;border-radius:12px;padding:12px;margin:22px 0}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.mentorhead{min-height:unset;padding:8px 12px}.avatar{width:64px;height:64px}.mentorhead strong{font-size:21px}.mentorhead small{font-size:11px}.steps{margin-top:4px}.mentor{box-shadow:3px 4px 0 var(--shadow)}}
+@media(max-width:600px){header{padding:12px 14px}.brand-logo{width:42px;height:42px}header strong{font-size:22px}.edition{display:none}.header-actions button{font-size:12px;padding:7px 10px}.panel{padding:16px}.mission-hero{margin:-5px -5px 15px;padding:12px;grid-template-columns:minmax(0,1fr) 75px;gap:8px}.mission-art{max-width:75px}.mission-hero h1{font-size:23px}.mission-hero p{font-size:13px}.step{justify-content:center;padding:8px 2px}.grid{grid-template-columns:1fr}.avatar{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){.avatar .robot-body,.mission-art .spark,.pulse-eye{animation:none}.step,button,.progressline span{transition:none}}
+@media print{body{background:white}.panel{border:0;box-shadow:none;padding:0}.mission-hero{background:white!important;border:0;margin:0 0 12px;padding:0;display:block}.mission-art,.edition,.brand-logo,footer{display:none}.stat{box-shadow:none}.eyebrow{border:0;padding:0}.shell{display:block}}
+.certificate-tools{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin:1.25rem 0}.certificate-side{max-width:22rem}.certificate-side canvas{display:block;width:min(100%,240px);height:auto;image-rendering:pixelated}.certificate-side small{display:block;margin-top:.4rem}
+</style></head><body>
+<header><div class="brand"><svg class="brand-logo" viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="3" width="54" height="54" rx="17" fill="#fbd66e" stroke="#38275e" stroke-width="3"/><path d="M30 12l18 7v12c0 10-8 16-18 21-10-5-18-11-18-21V19z" fill="#dff3eb" stroke="#38275e" stroke-width="2.7" stroke-linejoin="round"/><path d="M20 31l7 7 14-16" fill="none" stroke="#367f66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 10v9M43.5 14.5h9" stroke="#fffdf7" stroke-width="2.5" stroke-linecap="round"/></svg><div><small>Цифровой детектив · учебная лаборатория</small><strong>PhishLab AI</strong></div></div><div class="header-actions"><span class="edition">5 миссий · 45 минут</span><button id="reset">Начать заново</button></div></header>
+<main><div class="shell"><div class="workarea"><nav class="steps" id="steps" aria-label="Этапы занятия"></nav><div class="progressline" role="progressbar" aria-label="Пройденные этапы" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="routeProgress" style="width:0%"></span></div><div id="main"></div></div><aside class="mentor" id="mentor"><div class="mentorhead"><svg class="avatar" viewBox="0 0 112 112" role="img" aria-label="Мультяшный робот Нейро"><g class="robot-body" stroke="#38275e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="57" cy="103" rx="29" ry="5" fill="#cdb8ef" stroke="none"/><path d="M33 79l-8 8 8 9M81 79l8 8-8 9" fill="none" stroke-width="8"/><path d="M34 78l-8 8 8 9M80 78l8 8-8 9" fill="none" stroke="#b8e9d6" stroke-width="5"/><rect x="38" y="75" width="38" height="25" rx="10" fill="#a9e3d0"/><path d="M47 101v4m20-4v4" stroke-width="4"/><circle cx="57" cy="87" r="6" fill="#fbd66e"/><path d="M56 19V10" fill="none"/><circle cx="56" cy="8" r="5.5" fill="#fbd66e"/><rect x="14" y="38" width="13" height="25" rx="7" fill="#b69ae7"/><rect x="87" y="38" width="13" height="25" rx="7" fill="#b69ae7"/><rect x="21" y="19" width="72" height="58" rx="24" fill="#fffdf7"/><rect x="28" y="28" width="58" height="38" rx="16" fill="#3d2b63"/><g class="pulse-eye" style="transform-box:fill-box;transform-origin:center"><ellipse class="robot-eye" cx="43" cy="45" rx="6.5" ry="8" fill="#91e6dc" stroke="none"/><ellipse class="robot-eye" cx="71" cy="45" rx="6.5" ry="8" fill="#91e6dc" stroke="none"/></g><ellipse cx="36" cy="56" rx="5" ry="2.7" fill="#ff9eb7" stroke="none"/><ellipse cx="78" cy="56" rx="5" ry="2.7" fill="#ff9eb7" stroke="none"/><path d="M51 55q6 8 12 0" fill="#fffdf7" stroke="#fffdf7" stroke-width="1.5"/><path d="M98 12l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fbd66e" stroke="#38275e" stroke-width="1.6"/><path d="M12 11v10M7 16h10" stroke="#8a69c9" stroke-width="3"/></g></svg><div><strong>Нейро</strong><small>Виртуальный наставник • офлайн</small></div><button id="mentorToggle" class="mobilementor mentor-toggle" aria-expanded="false" style="margin-left:auto;padding:6px 9px;background:transparent;color:white;border-color:#66838b">Чат</button></div><div class="mentorbody"><div id="mentorStage" class="mentorstage"></div><div id="chatlog" class="chatlog" role="log" aria-live="polite"></div><div id="quick" class="quick"></div><form class="ask" id="askForm"><input id="question" type="text" maxlength="180" placeholder="Задать вопрос…" aria-label="Вопрос наставнику" autocomplete="off"><button class="primary" type="submit" aria-label="Отправить">→</button></form><p class="mentorfoot">Локальный помощник с контекстными правилами, не генеративная нейросеть. Не выдаёт ответы заданий.</p><p id="hintcount" class="hintcount"></p></div></aside></div>
+<footer>Учебная модель · 5П · Все данные остаются на этом устройстве. Используй только вымышленные сообщения.</footer></main>
+<script>
+'use strict';
+const make=(t,y)=>({t,y});
+const base=[
+...['Расписание занятий опубликовано на портале колледжа.','Совещание состоится в кабинете 204.','Заказ готов к выдаче на складе.','Напоминаем о занятии по охране труда.','Документы для проекта находятся в общей папке.','Посылка доставлена в пункт выдачи.','Отчёт за неделю передан руководителю.','Технические работы завершены.','Занятие перенесено на понедельник.','План работ утверждён.','Проверьте расписание в личном кабинете.','Приглашаем на собрание группы.'].map(s=>make(s,0)),
+...['Срочно сообщите пароль для подтверждения аккаунта.','Немедленно передайте код из SMS.','Срочно подтвердите реквизиты, иначе аккаунт заблокируют.','Последний шанс получить приз: требуется оплата.','Срочно перейдите по неизвестной ссылке для проверки данных.','Немедленно заполните форму с номером карты.','Срочно отправьте секретный код.','До конца дня оплатите комиссию за выигрыш.','Срочно сообщите данные карты.','Аккаунт будет заблокирован: немедленно сообщите пароль.','Срочно подтвердите платёжные реквизиты через неизвестную ссылку.','Последний шанс, немедленно оплатите сбор за подарок.'].map(s=>make(s,1))];
+const starter=[make('Расписание практики изменилось, уточните его на официальном портале.',0),make('Срочно сообщите код подтверждения из SMS.',1),make('Встреча с мастером назначена на 14:00.',0),make('Немедленно укажите пароль, иначе доступ заблокируют.',1),make('Отчёт о выполненных работах принят.',0),make('Срочно оплатите комиссию за неожиданный приз.',1),make('Учебные материалы размещены в личном кабинете.',0),make('Срочно подтвердите реквизиты карты через неизвестную ссылку.',1)];
+const warm=[make('Расписание опубликовано на официальном портале колледжа.',0),make('Сообщите пароль и код из SMS, иначе доступ будет заблокирован.',1),make('Срочно: занятие перенесено в другой кабинет.',0)];
+const valid=[make('Срочно: совещание перенесено в кабинет 10.',0),make('Срочно сдайте отчёт о практике.',0),make('Просим сообщить код подтверждения из SMS.',1),make('Для получения неожиданного подарка требуется оплата комиссии.',1),make('Заказ готов, уточните время на официальном портале.',0),make('Передайте пароль для проверки аккаунта.',1),make('Немедленно покиньте помещение согласно инструкции по безопасности.',0),make('Для проверки просим реквизиты банковской карты.',1)];
+const fixes=[make('Срочно уточните расписание в кабинете учебной части.',0),make('Немедленно остановите станок по инструкции безопасности.',0),make('Срочно передайте отчёт мастеру.',0),make('До конца дня сдайте документы в учебную часть.',0),make('Для получения подарка требуется оплата комиссии.',1),make('Просим сообщить пароль от аккаунта.',1),make('Укажите код подтверждения из SMS.',1),make('Для проверки предоставьте реквизиты банковской карты.',1)];
+const finalSet=[make('Срочно сообщаем: собрание группы переносится на завтра.',0),make('Немедленно сообщите мастеру о неисправности оборудования.',0),make('До конца дня загрузите отчёт на официальный портал колледжа.',0),make('Плановая проверка оборудования завершена.',0),make('Проверьте расписание на портале учебного центра.',0),make('Срочно уточните кабинет проведения практики.',0),make('Просим сообщить секретный код подтверждения из SMS.',1),make('Для получения неожиданного выигрыша оплатите сбор.',1),make('Сообщите пароль для проверки доступа.',1),make('Требуется предоставить реквизиты карты через неизвестную ссылку.',1),make('Срочно отправьте номер карты для подтверждения.',1),make('Ваш аккаунт заблокируют: необходимо передать пароль.',1)];
+const patterns=[
+['Срочность',/сроч|немедлен|последний шанс|до конца дня/i],
+['Секретные данные',/парол|секретн|код.{0,30}(sms|смс|подтвержден)|код из sms/i],
+['Угроза блокировки',/заблок|блокиров/i],
+['Обещание выгоды',/приз|выигрыш|подар/i],
+['Деньги и реквизиты',/оплат|комисси|реквизит|номер карты|банковск.{0,8}карт|сбор/i],
+['Неизвестная ссылка',/неизвестн.{0,15}ссылк/i],
+['Учебная / рабочая обстановка',/занят|расписан|кабинет|совещан|практик|отч[её]т|оборудован|станок|мастер|собрани|учебн|документ|склад|планов|заказ|работ/i],
+['Официальный канал',/официальн|портал|личн.{0,5}кабинет/i],
+['Запрос действия',/сообщ|переда|укаж|предостав|подтверд|заполн|перейд|отправ/i]];
+const vector=t=>patterns.map(p=>p[1].test(t)?1:0);
+const sigmoid=x=>1/(1+Math.exp(-Math.max(-50,Math.min(50,x))));
+function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+function* trainSteps(data){
+ const rand=rng(7813), n=patterns.length, h=8;
+ const W=Array.from({length:h},()=>Array.from({length:n},()=> (rand()-.5)*.7)), b=Array(h).fill(0), V=Array.from({length:h},()=> (rand()-.5)*.7); let bias=0;
+ const X=data.map(d=>[vector(d.t),d.y]), losses=[];
+ function forward(x){const hidden=W.map((row,j)=>sigmoid(row.reduce((s,w,k)=>s+w*x[k],b[j])));return{hidden,p:sigmoid(hidden.reduce((s,v,j)=>s+v*V[j],bias))}}
+ for(let e=0;e<360;e++){
+  const order=X.map((_,i)=>i);
+  for(let k=order.length-1;k>0;k--){let j=Math.floor(rand()*(k+1));[order[k],order[j]]=[order[j],order[k]]}
+  let loss=0;
+  for(const i of order){let [x,y]=X[i];let {hidden,p}=forward(x);const err=p-y, rate=.16;loss+=-(y*Math.log(Math.max(p,1e-12))+(1-y)*Math.log(Math.max(1-p,1e-12)));
+   const dh=hidden.map((v,j)=>err*V[j]*v*(1-v));
+   for(let j=0;j<h;j++){V[j]-=rate*err*hidden[j];b[j]-=rate*dh[j];for(let k=0;k<n;k++)W[j][k]-=rate*dh[j]*x[k]}
+   bias-=rate*err;
+  }
+  if(e===0||(e+1)%30===0){losses.push(loss/X.length);yield {epoch:e+1,loss:loss/X.length,losses:[...losses]}}
+ }
+ return{predict:t=>forward(vector(t)).p,predictVector:x=>forward(x).p,losses,count:data.length};
+}
+function train(data){const g=trainSteps(data);let r=g.next();while(!r.done)r=g.next();return r.value;}
+function evaluate(model,data){let rows=data.map(d=>({...d,p:model.predict(d.t)})).map(d=>({...d,pred:d.p>=.5?1:0}));return{rows,tp:rows.filter(r=>r.y===1&&r.pred===1).length,tn:rows.filter(r=>r.y===0&&r.pred===0).length,fp:rows.filter(r=>r.y===0&&r.pred===1).length,fn:rows.filter(r=>r.y===1&&r.pred===0).length,correct:rows.filter(r=>r.y===r.pred).length,total:rows.length}}
+const label=y=>y===1?'Подозрительное':'Обычное';
+const pct=n=>Math.round(n*100)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const names=['Проблема','Предположение','Практика','Проверка','Преобразование'];
+function init(){return{step:0,unlocked:0,warm:{},hyp:'',features:[],labels:{},fix:{},A:null,B:null,validation:null,final:null,reflection:'',transfer:'',name:'',reason:'',hints:0,chat:[],inspect:{},busy:false}}
+let st=init();
+const $=id=>document.getElementById(id), root=$('main');
+const choose=(group,i,y)=>{st[group][i]=y;render()};
+function goto(i){if(st.busy||i>st.unlocked)return;st.step=i;render();window.scrollTo({top:0,behavior:'instant'})}
+function next(){st.unlocked=Math.max(st.unlocked,st.step+1);goto(st.step+1)}
+function choiceCards(list,group,feedback=false){
+ return '<div class="grid">'+list.map((d,i)=>{const y=st[group][i],has=y!==undefined;return '<article class="message"><span class="tag">Сообщение '+(i+1)+'</span><p>'+esc(d.t)+'</p><div class="choices"><button data-choose="'+group+','+i+',0" aria-pressed="'+(y===0)+'" '+(st.final?'disabled':'')+'>Обычное</button><button data-choose="'+group+','+i+',1" aria-pressed="'+(y===1)+'" '+(st.final?'disabled':'')+'>Подозрительное</button></div>'+'<button class="inspect-btn" data-inspect="'+group+','+i+'" aria-expanded="'+!!st.inspect[group+i]+'">'+(st.inspect[group+i]?'Скрыть признаки':'Исследовать признаки')+'</button>'+(st.inspect[group+i]?'<div class="inspect-panel">'+featureChips(d.t)+'<p>Признаки выделены автоматически. Решение принимает исследователь.</p></div>':'')+(feedback&&has?'<div class="feedback '+(y===d.y?'good':'bad')+'">'+(y===d.y?'Верно. ':'Пересмотрите решение. ')+'Эталон: '+label(d.y)+'.</div>':'')+'</article>'}).join('')+'</div>'
+}
+function actions(back,forward,enabled=true){return '<div class="actions">'+(back?'<button data-goto="'+(st.step-1)+'">← Назад</button>':'')+(forward?'<button class="primary actionright" id="next" '+(enabled?'':'disabled')+'>'+forward+' →</button>':'')+'</div>'}
+function stats(r){return '<div class="stats"><div class="stat"><small>Верные решения</small><b>'+r.correct+' / '+r.total+'</b></div><div class="stat"><small>Обнаружено угроз</small><b class="good">'+r.tp+'</b></div><div class="stat"><small>Ложные тревоги</small><b class="bad">'+r.fp+'</b></div><div class="stat"><small>Пропущено угроз</small><b class="bad">'+r.fn+'</b></div></div>'}
+function table(r){return '<div class="tablewrap"><table><thead><tr><th>Учебное сообщение</th><th>Эталон</th><th>Решение модели</th><th class="num">Оценка угрозы*</th><th>Итог</th></tr></thead><tbody>'+r.rows.map(d=>'<tr><td>'+esc(d.t)+'</td><td>'+label(d.y)+'</td><td>'+label(d.pred)+'</td><td class="num">'+pct(d.p)+'</td><td class="'+(d.y===d.pred?'good':'bad')+'">'+(d.y===d.pred?'Верно':d.y===0?'Ложная тревога':'Пропуск угрозы')+'</td></tr>').join('')+'</tbody></table></div><p class="mini muted">* Выход нейросети, не калиброванная вероятность реального фишинга.</p>'}
+function missionArt(i){
+ const pictures=[
+ '<rect x="14" y="25" width="88" height="62" rx="13" fill="#fffefa"/><path d="M16 31L58 62l42-31" fill="none"/><path d="M17 82l29-27m52 27L70 55" fill="none" stroke="#bda9e5"/><circle cx="93" cy="79" r="21" fill="#fbd66e"/><path d="M108 96l17 18" stroke-width="10"/><path d="M85 79l5 5 10-12" stroke="#13744b" stroke-width="4" fill="none"/>',
+ '<path d="M59 15c-24 0-37 17-37 34 0 12 8 20 17 27l4 14h32l4-14c9-7 17-15 17-27 0-17-13-34-37-34z" fill="#fbd66e"/><rect x="44" y="86" width="30" height="17" rx="6" fill="#bda4e8"/><path d="M49 103q10 16 20 0M48 78L40 50l19 11 19-11-8 28" fill="none"/><path d="M15 19L7 10m101 10l9-10M59 5V0" stroke="#8d72d5" stroke-width="4"/>',
+ '<rect x="15" y="12" width="91" height="97" rx="17" fill="#e7f5eb"/><path d="M34 32l47 22m-47 0l47-22m-47 0l47 44m-47 0l47-44m-47 22l47 22m-47 0l47-22" stroke="#79bbab" stroke-width="3"/><g fill="#b69ae7"><circle cx="34" cy="32" r="8"/><circle cx="34" cy="54" r="8"/><circle cx="34" cy="76" r="8"/></g><g fill="#fbd66e"><circle cx="81" cy="32" r="8"/><circle cx="81" cy="54" r="8"/><circle cx="81" cy="76" r="8"/></g><path d="M35 94h45" stroke="#13744b" stroke-width="4"/>',
+ '<rect x="9" y="18" width="91" height="85" rx="13" fill="#fffefa"/><rect x="35" y="9" width="38" height="18" rx="6" fill="#b69ae7"/><path d="M26 42l6 6 11-13m-17 23l6 6 11-13" fill="none" stroke="#13744b" stroke-width="4"/><path d="M52 42h29m-29 16h20" stroke="#b6a3d9" stroke-width="4"/><circle cx="93" cy="83" r="22" fill="#fbd66e"/><path d="M109 99l17 17" stroke-width="9"/><path d="M93 72v13m0 8h.1" stroke="#a96b19" stroke-width="4"/>',
+ '<path d="M36 13h48v37c0 21-13 32-24 32S36 71 36 50z" fill="#fbd66e"/><path d="M36 23H14v12c0 18 13 26 23 26m47-38h22v12c0 18-13 26-23 26" fill="none" stroke="#d99d39" stroke-width="6"/><path d="M60 82v15M42 108v-11h36v11z" fill="#b69ae7"/><path d="M60 28l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="#fffefa"/>'
+ ];
+ return '<svg class="mission-art" viewBox="0 0 138 126" aria-hidden="true"><g stroke="#49358b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">'+pictures[i]+'<g class="spark" fill="#fffefa" stroke="#8c72d5" stroke-width="1.8"><path d="M119 10v16m-8-8h16"/><path d="M10 101v14m-7-7h14"/></g></g></svg>';
+}
+function header(i,title,desc){return '<div class="mission-hero" data-stage="'+i+'"><div><div class="eyebrow">Миссия '+(i+1)+' из 5 · '+names[i]+'</div><h1>'+title+'</h1><p>'+desc+'</p></div>'+missionArt(i)+'</div>'}
+function render(){
+ $('steps').innerHTML=names.map((n,i)=>'<button data-goto="'+i+'" class="step '+(i<st.step?'done':'')+'" '+(i===st.step?'aria-current="step"':'')+' '+(i>st.unlocked?'disabled':'')+'><span>'+(i<st.step?'✓':i+1)+'</span><em style="font-style:normal">'+n+'</em></button>').join('');
+ let html='';
+ if(st.step===0){html=header(0,'В вашу почту поступили три сообщения','Вы работаете в условной организации. Какие письма нужно проверить особенно внимательно?')+choiceCards(warm,'warm',true)+'<div class="note"><b>Проблемный вопрос.</b> Если в организацию поступает тысяча писем в день, сможет ли человек проверить каждое? Как доверить часть работы компьютеру?</div>'+actions(false,'Сформулировать гипотезу',Object.keys(st.warm).length===warm.length)}
+ if(st.step===1){html=header(1,'Как компьютер распознает обман?','Выберите признаки, которые могут помочь отличить обычное сообщение от подозрительного. Признак — не доказательство сам по себе.')+'<fieldset><legend>Возможные признаки</legend>'+patterns.map((p,i)=>'<label><input data-feature="'+i+'" type="checkbox" '+(st.features.includes(i)?'checked':'')+' '+(st.final?'disabled':'')+'> '+esc(p[0])+'</label>').join('')+'</fieldset><label for="hyp">Ваша гипотеза</label><textarea id="hyp" placeholder="Например: если письмо запрашивает секретные данные, оно подозрительно.">'+esc(st.hyp)+'</textarea><div class="note">Представьте, что нейросеть — ученик: чем разнообразнее примеры, тем лучше она может отличать общие закономерности от случайных совпадений. Приложение использует все девять признаков; выбранные вами признаки — исследовательская гипотеза.</div>'+actions(true,'Перейти к обучению',st.hyp.trim().length>5&&st.features.length>0)}
+ if(st.step===2){html=header(2,'Научите нейросеть','Базовый набор содержит '+base.length+' размеченных сообщений. Добавьте восемь собственных решений.')+choiceCards(starter,'labels')+'<div class="stats"><div class="stat"><small>Базовые примеры</small><b>'+base.length+'</b></div><div class="stat"><small>Размечено вами</small><b>'+Object.keys(st.labels).length+' / '+starter.length+'</b></div><div class="stat"><small>Совпало с эталоном</small><b>'+ (st.A?starter.filter((d,i)=>st.labels[i]===d.y).length+' / '+starter.length:'—')+'</b></div></div><div class="network"><div class="block"><strong>9</strong>признаков</div><div class="arrow">→</div><div class="block"><strong>8</strong>нейронов</div><div class="arrow">→</div><div class="block"><strong>1</strong>оценка угрозы</div></div><div class="actions"><button id="trainA" class="primary" '+(Object.keys(st.labels).length!==starter.length||st.final?'disabled':'')+'>'+ (st.A?'Обучить модель А заново':'Обучить модель А')+'</button><span class="status" aria-live="polite">'+(st.A?'Модель А обучена на '+st.A.count+' примерах. Ошибка обучения: '+st.A.losses[0].toFixed(3)+' → '+st.A.losses.at(-1).toFixed(3):'Веса нейросети будут рассчитаны по вашим данным.')+'</span></div>'+actions(true,'Проверить модель',!!st.A)}
+ if(st.step===3){html=header(3,'Проверьте и улучшите модель','Сначала проверяем модель А на новых сообщениях. Затем анализируем ошибки и меняем только обучающие данные.')+(st.validation?stats(st.validation)+table(st.validation):'<button class="primary" id="validate">Проверить модель А на 8 новых сообщениях</button>')+(st.validation?'<div class="note"><b>Исследовательская задача.</b> '+(st.validation.correct===st.validation.total?'Модель верно решила все восемь примеров. Это ещё не гарантирует надёжность — добавьте разнообразные примеры.':'Найдите ложную тревогу или пропуск угрозы. Подумайте: чего не хватало в исходной выборке?')+'</div><label for="reason">Предполагаемая причина ошибки / ограничение</label><textarea id="reason" placeholder="Например, в данных мало обычных срочных сообщений.">'+esc(st.reason)+'</textarea><h2>Дополните обучающие данные</h2><p>Можно добавить несколько примеров или все восемь. Неразмеченные сообщения в обучение не попадут.</p>'+choiceCards(fixes,'fix')+'<div class="actions"><button id="trainB" class="primary" '+(!Object.keys(st.fix).length||st.reason.trim().length<6||st.final?'disabled':'')+'>Обучить модель Б</button><span class="status" aria-live="polite">'+(st.B?'Модель Б: '+st.B.count+' примеров. Ошибка обучения '+st.B.losses.at(-1).toFixed(3):'Модель Б будет обучена с теми же настройками.')+'</span></div>':'')+ (st.B?'<div class="warning">Финальная проверка сравнит модели А и Б на одной закрытой выборке из 12 примеров. После проверки изменение данных блокируется, чтобы не подгонять результат.</div><button id="finalTest" class="primary" '+(st.final?'disabled':'')+'>'+ (st.final?'Финальный тест завершён':'Сравнить А и Б на закрытой выборке')+'</button>':'')+actions(true,'Посмотреть отчёт',!!st.final)}
+ if(st.step===4){let a=st.final.a,b=st.final.b;let delta=b.correct-a.correct;html=header(4,'От экспериментатора к специалисту','Зафиксируйте результаты. Обоснуйте, можно ли полностью доверять нейросети.')+'<div class="stats"><div class="stat"><small>Модель А</small><b>'+pct(a.correct/a.total)+'</b><small>'+a.correct+' из '+a.total+'</small></div><div class="stat"><small>Модель Б</small><b>'+pct(b.correct/b.total)+'</b><small>'+b.correct+' из '+b.total+'</small></div><div class="stat"><small>Изменение правильных ответов</small><b class="'+(delta>0?'good':delta<0?'bad':'')+'">'+(delta>0?'+':'')+delta+'</b></div></div><div class="meter"><b>А</b><div class="bar"><span style="width:'+100*a.correct/a.total+'%;background:#718e9b"></span></div><b>'+pct(a.correct/a.total)+'</b></div><div class="meter" style="margin-top:10px"><b>Б</b><div class="bar"><span style="width:'+100*b.correct/b.total+'%"></span></div><b>'+pct(b.correct/b.total)+'</b></div><div class="tablewrap"><table><thead><tr><th>Показатель</th><th class="num">А</th><th class="num">Б</th></tr></thead><tbody>'+[['Верные решения','correct'],['Обнаруженные угрозы','tp'],['Верно пропущенные обычные','tn'],['Ложные тревоги','fp'],['Пропуски угроз','fn']].map(([s,k])=>'<tr><td>'+s+'</td><td class="num">'+a[k]+'</td><td class="num">'+b[k]+'</td></tr>').join('')+'</tbody></table></div><div class="note">'+(delta>0?'На этой выборке модель Б показала больше правильных решений.':delta<0?'На этой выборке модель Б стала хуже. Это тоже значимый результат эксперимента.':'Число правильных ответов не изменилось. Сравните типы ошибок.')+' Выборка небольшая и синтетическая, поэтому вывод относится только к этому эксперименту.</div><details><summary>Подробные решения модели А</summary>'+table(a)+'</details><details><summary>Подробные решения модели Б</summary>'+table(b)+'</details><h2>Паспорт исследования</h2><label for="name">Имя или номер команды (необязательно)</label><input type="text" id="name" value="'+esc(st.name)+'"><p><b>Гипотеза:</b> '+esc(st.hyp)+'</p><p><b>Анализ:</b> '+esc(st.reason)+'</p><label for="reflection">Как изменилось качество? Почему?</label><textarea id="reflection">'+esc(st.reflection)+'</textarea><label for="transfer">Где примените полученные знания в своей профессии?</label><textarea id="transfer">'+esc(st.transfer)+'</textarea><div class="actions"><button data-goto="3">← Назад</button><button id="download">Скачать отчёт (.txt)</button></div><div class="certificate-tools"><button id="certificate" class="primary">Скачать сертификат в PDF</button><div class="certificate-side"><div id="certificateAddress"></div><div id="certificateShare"></div></div></div>'}
+ if(st.step===1)html=insertBeforeActions(html,featureExplorer());
+ if(st.step===2){html=insertBeforeActions(html,trainingPanel('А',st.A));}
+ if(st.step===3&&st.validation){html=insertBeforeActions(html,matrixPanel(st.validation,'validation')+trainingPanel('Б',st.B));}
+ if(st.step===4)html=html.replace('<h2>Паспорт исследования</h2>',recommendationsPanel(st.final)+matrixPanel(st.final.a,'finalA')+matrixPanel(st.final.b,'finalB')+probePanel()+'<h2>Паспорт исследования</h2>');
+ root.innerHTML='<section class="panel">'+html+'</section>';
+ $('routeProgress').style.width=(st.final?100:st.step*20)+'%';
+ $('routeProgress').parentElement?.setAttribute('aria-valuenow',String(st.final?5:st.step));
+ bind();bindInteractive();renderMentor();
+}
+function invalidateA(){st.A=null;st.B=null;st.validation=null;st.final=null;st.unlocked=Math.min(st.unlocked,2)}
+function invalidateB(){st.B=null;st.final=null;st.unlocked=Math.min(st.unlocked,3)}
+function bind(){
+ document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>goto(+b.dataset.goto));
+ root.querySelectorAll('[data-choose]').forEach(b=>b.onclick=()=>{let [g,i,y]=b.dataset.choose.split(',');if(st.final)return;if(g==='labels')invalidateA();if(g==='fix')invalidateB();choose(g,+i,+y)});
+ root.querySelectorAll('[data-feature]').forEach(x=>x.onchange=()=>{const i=+x.dataset.feature;st.features=x.checked?[...st.features,i]:st.features.filter(v=>v!==i);if($('next'))$('next').disabled=st.hyp.trim().length<=5||!st.features.length});
+ for(const id of ['hyp','reason','reflection','transfer','name'])if($(id)){$(id).readOnly=!!st.final&&['hyp','reason'].includes(id);$(id).oninput=e=>{st[id]=e.target.value;if(id==='name')showCertificateQR();if(id==='hyp'&&$('next'))$('next').disabled=st.hyp.trim().length<=5||!st.features.length;if(id==='reason'&&$('trainB'))$('trainB').disabled=!Object.keys(st.fix).length||st.reason.trim().length<6||!!st.final}}
+ if($('next'))$('next').onclick=next;
+ if($('trainA'))$('trainA').onclick=()=>{invalidateA();runTraining('A',[...base,...starter.map((d,i)=>make(d.t,st.labels[i]))])};
+ if($('validate'))$('validate').onclick=()=>{st.validation=evaluate(st.A,valid);render()};
+ if($('trainB'))$('trainB').onclick=()=>{invalidateB();runTraining('B',[...base,...starter.map((d,i)=>make(d.t,st.labels[i])),...fixes.flatMap((d,i)=>st.fix[i]===undefined?[]:[make(d.t,st.fix[i])])])};
+ if($('finalTest'))$('finalTest').onclick=()=>{st.final={a:evaluate(st.A,finalSet),b:evaluate(st.B,finalSet)};next()};
+
+ if($('download'))$('download').onclick=download;
+ if($('certificate'))$('certificate').onclick=()=>downloadCertificate(certificateData());
+ if($('certificateShare'))setupCertificateQR();
+}
+const CertificateQR = (() => {
+/* 
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+ */
+const modules = {
+'./QR8bitByte':function(require,module){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},
+'./QRBitBuffer':function(require,module){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},
+'./QRErrorCorrectLevel':function(require,module){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},
+'./QRMaskPattern':function(require,module){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},
+'./QRMath':function(require,module){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},
+'./QRMode':function(require,module){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},
+'./QRPolynomial':function(require,module){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},
+'./QRRSBlock':function(require,module){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},
+'./QRUtil':function(require,module){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},
+'./index':function(require,module){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}
+}; const cache={}; function load(key){if(!cache[key]){const m={exports:{}}; cache[key]=m; modules[key](load,m);} return cache[key].exports;} return load("./index");})();
+function certificateData() {
+ const {a,b} = st.final;
+ const day = new Date();
+ return [st.name.trim(),day.toLocaleDateString('ru-RU',{year:'numeric',month:'long',day:'numeric'}),a.correct,a.total,b.correct,b.total];
+}
+let certificateAddress = '';
+function phoneAddress(value) {
+ try {
+   const url = new URL(value);
+   if (!['https:','http:'].includes(url.protocol) || /^(localhost|127\.|0\.0\.0\.0$|\[::1\]$)/i.test(url.hostname) || url.username || url.password) return null;
+   return url;
+ } catch {return null;}
+}
+function setupCertificateQR() {
+ if (!phoneAddress(location.href)) {
+   const field = document.createElement('input');
+   field.type='url'; field.id='certificateBase'; field.value=certificateAddress; field.placeholder='https://…/index.html';
+   const label=document.createElement('label');
+   label.htmlFor=field.id;label.textContent='Адрес этого HTML-файла, доступный телефону';
+   document.getElementById('certificateAddress').append(label,field);
+   field.oninput=()=>{certificateAddress=field.value.trim();showCertificateQR();};
+ }
+ showCertificateQR();
+}
+function showCertificateQR() {
+ const host = document.getElementById('certificateShare');
+ host.replaceChildren();
+ const link = phoneAddress(location.href) || phoneAddress(certificateAddress);
+ if (!link) {
+   host.textContent='Для скачивания по QR-коду нужен сетевой адрес тренажёра. Откройте страницу по этому адресу или укажите его выше.';
+   return;
+ }
+ const data = new TextEncoder().encode(JSON.stringify(certificateData()));
+ if(data.length>1500){host.textContent='Сократите имя или название команды для QR-кода.';return;}
+ link.hash = 'cert='+btoa(String.fromCharCode(...data)).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
+ try {
+   const qr = new CertificateQR(0,0);
+   qr.addData(link.href); qr.make();
+   const size = qr.getModuleCount();
+   const canvas = document.createElement('canvas');
+   const scale = 8;
+   canvas.width = canvas.height = (size+8)*scale;
+
+   canvas.setAttribute('role','img'); canvas.setAttribute('aria-label','QR-код для скачивания персонального сертификата');
+   const ctx = canvas.getContext('2d');
+   ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='black';
+   for(let y=0;y<size;y++) for(let x=0;x<size;x++) if(qr.isDark(y,x))ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);
+   const caption=document.createElement('small');caption.textContent='Сканируйте камерой телефона, чтобы скачать сертификат.';
+   host.append(canvas,caption);
+ } catch {host.textContent='Адрес слишком длинный для QR-кода. Сократите имя команды или адрес страницы.';}
+}
+function openSharedCertificate() {
+ const panel=document.createElement('main');
+ panel.className='panel'; panel.style.cssText='max-width:640px;margin:8vh auto;padding:24px';
+ document.body.replaceChildren(panel);
+ try {
+   const token=location.hash.slice(6);
+   if(token.length>2200)throw Error();
+   const bytes=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+   const data=JSON.parse(new TextDecoder().decode(bytes));
+   if(!Array.isArray(data)||data.length!==6||typeof data[0]!=='string'||typeof data[1]!=='string'||data[1].length>60||!data.slice(2).every(n=>Number.isSafeInteger(n)&&n>=0)||data[2]>data[3]||data[4]>data[5])throw Error();
+   const title=document.createElement('h1');title.textContent='Сертификат PhishLab AI';
+   const recipient=document.createElement('p');recipient.textContent=(data[0]||'Участник PhishLab AI')+' · '+data[1];
+   const button=document.createElement('button');button.className='primary';button.textContent='Скачать сертификат в PDF';
+   button.onclick=()=>downloadCertificate(data);panel.append(title,recipient,button);
+ } catch {panel.textContent='Ссылка на сертификат повреждена. Отсканируйте QR-код ещё раз.';}
+}
+function certificateArtwork(data) {
+ const canvas = document.createElement('canvas');
+ canvas.width = 2376;
+ canvas.height = 1680;
+ const ctx = canvas.getContext('2d');
+ ctx.scale(2, 2);
+ const ink = '#231f40', purple = '#5741a0', teal = '#15796f';
+ function label(value, x, y, font, color = ink, maxWidth) {
+   ctx.fillStyle = color;
+   ctx.font = font;
+   ctx.fillText(value, x, y, maxWidth);
+ }
+ ctx.fillStyle = '#faf9f5';
+ ctx.fillRect(0, 0, 1188, 840);
+ ctx.fillStyle = purple;
+ ctx.fillRect(0, 0, 24, 840);
+ ctx.strokeStyle = '#c9c4d6';
+ ctx.strokeRect(48, 40, 1092, 760);
+ label('PhishLab AI', 92, 111, 'bold 31px sans-serif', purple);
+ label('ЛАБОРАТОРИЯ ЦИФРОВОЙ БЕЗОПАСНОСТИ', 92, 141, '15px sans-serif', teal);
+ // Network emblem: three connected nodes enclosed in a hexagon.
+ ctx.save();
+ ctx.translate(1033, 144);
+ for (const radius of [59, 49]) {
+   ctx.beginPath();
+   for (let i = 0; i < 6; i++) {
+     const angle = i * Math.PI / 3 - Math.PI / 2;
+     const x = radius * Math.cos(angle), y = radius * Math.sin(angle);
+     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+   }
+   ctx.closePath(); ctx.strokeStyle = purple; ctx.lineWidth = 2; ctx.stroke();
+ }
+ const nodes = [[-20,12],[0,-19],[21,12]];
+ ctx.beginPath(); ctx.moveTo(...nodes[0]); ctx.lineTo(...nodes[1]); ctx.lineTo(...nodes[2]); ctx.closePath();
+ ctx.strokeStyle = teal; ctx.stroke();
+ for (const node of nodes) {
+   ctx.beginPath(); ctx.arc(...node, 5, 0, 2*Math.PI); ctx.fillStyle = teal; ctx.fill();
+ }
+ ctx.restore();
+ label('Сертификат', 87, 271, 'bold 91px Georgia, serif');
+ label('участника практического занятия', 93, 316, '31px Georgia, serif', purple);
+ const [name,date,correctA,totalA,correctB,totalB] = data;
+ label(name || 'Участник PhishLab AI', 92, 426, 'bold 49px sans-serif', ink, 1000);
+ ctx.fillStyle = '#bab3c9'; ctx.fillRect(92, 449, 1002, 1);
+ label('«Цифровой детектив»', 92, 509, 'bold 34px Georgia, serif');
+ label('Исследование фишинговых сообщений и сравнение двух моделей классификации', 92, 549, '22px sans-serif', ink, 998);
+ ctx.fillStyle = '#eeebf5'; ctx.fillRect(92, 594, 1002, 108);
+ [[92,'МОДЕЛЬ А',correctA+' из '+totalA+' верно'],[593,'МОДЕЛЬ Б',correctB+' из '+totalB+' верно']].forEach(([x,title,value])=>{
+   label(title, x+23, 633, 'bold 14px sans-serif', purple);
+   label(value, x+23, 674, 'bold 27px sans-serif');
+ });
+ label('Дата выдачи', 92, 758, '17px sans-serif', teal);
+ label(date, 224, 758, '17px sans-serif');
+ return canvas;
+}
+
+// Package a browser-rendered page as a single JPEG image in an A4 PDF.
+function certificatePDF(canvas) {
+ const jpeg = Uint8Array.from(atob(canvas.toDataURL('image/jpeg', 0.96).split(',')[1]), c=>c.charCodeAt(0));
+ const chunks = [], offsets = [0];
+ const encoder = new TextEncoder();
+ let length = 0;
+ function append(value) {
+   const bytes = typeof value === 'string' ? encoder.encode(value) : value;
+   chunks.push(bytes); length += bytes.length;
+ }
+ function object(id, parts) {
+   offsets[id] = length;
+   append(id+' 0 obj\n');
+   parts.forEach(append);
+   append('\nendobj\n');
+ }
+ append('%PDF-1.4\n');
+ object(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+ object(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);
+ object(3,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /PageImage 4 0 R >> >> /Contents 5 0 R >>']);
+ object(4,['<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg,'\nendstream']);
+ const draw = 'q 841.89 0 0 595.28 0 0 cm /PageImage Do Q\n';
+ object(5,['<< /Length '+draw.length+' >>\nstream\n',draw,'endstream']);
+ const start = length;
+ append('xref\n0 6\n0000000000 65535 f \n');
+ offsets.slice(1).forEach(n=>append(String(n).padStart(10,'0')+' 00000 n \n'));
+ append('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ return new Blob(chunks,{type:'application/pdf'});
+}
+function downloadCertificate(data) {
+ const link = document.createElement('a');
+ const url = URL.createObjectURL(certificatePDF(certificateArtwork(data)));
+ link.href = url;
+ link.download = 'PhishLab_AI_Сертификат.pdf';
+ document.body.append(link); link.click(); link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url), 60000);
+}
+
+function download(){const {a,b}=st.final;const lines=['PHISHLAB AI — Паспорт исследования','Команда: '+st.name,'Гипотеза: '+st.hyp,'Разметка: '+starter.filter((d,i)=>d.y===st.labels[i]).length+' из '+starter.length+' совпали с эталоном','Обучающие примеры: А '+st.A.count+', Б '+st.B.count,'Причина / ограничение: '+st.reason,'Общий финальный набор: '+a.total+' сообщений','А: '+a.correct+' верно; '+a.fp+' ложных тревог; '+a.fn+' пропусков','Б: '+b.correct+' верно; '+b.fp+' ложных тревог; '+b.fn+' пропусков','Рекомендации по итогам:',...resultRecommendations(st.final).map((tip,i)=>(i+1)+'. '+tip),'Вывод: '+st.reflection,'Применение: '+st.transfer,'Запросов к наставнику: '+st.hints,'Данные синтетические; модель учебная.'];const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob);let ael=document.createElement('a');ael.href=u;ael.download='PhishLab_отчёт.txt';ael.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+const stageTips=[
+'Привет! Я Нейро. Сегодня ты исследователь. Начни с трёх писем: сравни, что от тебя хотят отправители.',
+'Сформулируй предположение, которое можно проверить. Например, сравни два сообщения с одним общим признаком, но разным смыслом.',
+'Теперь ты обучаешь модель. Каждая метка — пример, по которому сеть меняет свои веса. Проверяй разметку вместе с партнёром.',
+'Проверь модель А и исследуй ошибки. Не меняй проверочную выборку: измени только обучающие примеры.',
+'Сравни А и Б по нескольким показателям. Хороший исследователь объясняет не только успехи, но и ограничения.'
+];
+const prompts=[
+['Что делать сейчас?','Что такое фишинг?','Какие признаки искать?'],
+['Как сформулировать гипотезу?','Что такое признак?','Почему срочность не всегда опасна?'],
+['Что такое нейросеть?','Как происходит обучение?','Что такое ошибка обучения?'],
+['Что такое ложная тревога?','Что такое пропуск угрозы?','Как улучшить модель?'],
+['Как объяснить результат?','Можно ли доверять ИИ?','Как сохранить отчёт?']
+];
+function featureChips(t){
+ const x=vector(t);
+ return '<div class="featurechips">'+patterns.map((p,i)=>'<span class="chip '+(x[i]?'on':'')+'">'+(x[i]?'✓ ':'○ ')+esc(p[0])+'</span>').join('')+'</div>';
+}
+function featureExplorer(){
+ return '<section class="explore no-print"><h3>Интерактивный сканер признаков</h3><p class="mini muted">Выбери сообщение и сравни, какие признаки обнаруживает алгоритм. Это не ответ о безопасности.</p><label for="featureExample">Учебный текст</label><select id="featureExample">'+warm.map((d,i)=>'<option value="'+i+'">Сообщение '+(i+1)+'</option>').join('')+'</select><div id="featureResult"><p>'+esc(warm[0].t)+'</p>'+featureChips(warm[0].t)+'</div></section>';
+}
+function insertBeforeActions(html,block){let i=html.lastIndexOf('<div class="actions">');return i<0?html+block:html.slice(0,i)+block+html.slice(i);}
+function lossSvg(losses,selected=losses.length-1){
+ const max=Math.max(.01,...losses), pts=losses.map((y,i)=>[30+270*i/Math.max(1,losses.length-1),100-78*y/max]);
+ const p=pts[selected]||pts[pts.length-1];
+ return '<svg class="lossgraph" viewBox="0 0 320 125" role="img" aria-label="График ошибки обучения"><path d="M30 10V100H305" stroke="#9db8bc" fill="none"/><path d="M30 60H305 M30 20H305" stroke="#dbe8e8" stroke-dasharray="3 4"/><polyline points="'+pts.map(q=>q.join(',')).join(' ')+'" fill="none" stroke="#087b72" stroke-width="3" stroke-linejoin="round"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#087b72"/><text x="30" y="118" font-size="10" fill="#536b78">1</text><text x="305" y="118" font-size="10" text-anchor="end" fill="#536b78">эпохи</text><text x="26" y="15" text-anchor="end" font-size="9" fill="#536b78">'+max.toFixed(2)+'</text></svg>';
+}
+function trainingPanel(name,model){
+ return '<section class="learnbox no-print" id="trainingBox"><h3>Как учится модель '+name+'</h3><p class="mini muted">Ошибка обучения — насколько прогнозы отличаются от меток. Она не заменяет проверку на новых данных.</p><div id="trainingLive">'+(model?'<div id="lossPlot">'+lossSvg(model.losses)+'</div><div class="losscontrols"><label for="lossSlider">Контрольная точка</label><input id="lossSlider" type="range" min="0" max="'+(model.losses.length-1)+'" value="'+(model.losses.length-1)+'"><b id="lossValue">Эпоха 360: '+model.losses.at(-1).toFixed(4)+'</b></div>':'<p class="muted">Запусти обучение, чтобы увидеть ход расчёта.</p>')+'</div></section>';
+}
+function runTraining(key,data){
+ if(st.busy)return;st.busy=true;
+ const current=st, generator=trainSteps(data), live=$('trainingLive');
+ document.querySelectorAll('#main button,#main input,#main textarea,#main select,#steps button,#reset').forEach(e=>e.disabled=true);
+ function tick(){
+  if(st!==current)return;
+  try{const r=generator.next();
+   if(r.done){st[key]=r.value;st.busy=false;$('reset').disabled=false;render();mentorAdd('Модель '+(key==='A'?'А':'Б')+' обучена на '+data.length+' примерах. Обрати внимание на уменьшение ошибки обучения и обязательно проверь результат на новых данных.');return}
+   if(live)live.innerHTML='<progress max="360" value="'+r.value.epoch+'"></progress><p class="mini" aria-live="polite">Эпоха '+r.value.epoch+' / 360 · ошибка '+r.value.loss.toFixed(4)+'</p>'+lossSvg(r.value.losses);
+   setTimeout(tick,85);
+  }catch(e){st.busy=false;$('reset').disabled=false;render();mentorAdd('Не удалось завершить обучение. Попробуй ещё раз.');console.error(e)}
+ }
+ tick();
+}
+function resultRecommendations({a,b}) {
+ const tips = [];
+ const missed = b.rows.find(row => row.y === 1 && row.pred === 0);
+ if (missed) {
+   tips.push('Модель Б пропустила угрозу в сообщении «'+missed.t+'». Откройте «Пропуск угрозы» в матрице Б и укажите, какое действие запрашивает отправитель. Сравните его с действием в обычном сообщении.');
+ }
+ const falseAlarm = b.rows.find(row => row.y === 0 && row.pred === 1);
+ if (falseAlarm) {
+   tips.push('Модель Б подняла ложную тревогу на сообщении «'+falseAlarm.t+'». В свободном эксперименте переформулируйте его, сохранив смысл. Запишите, какие слова вы заменили и изменился ли прогноз.');
+ }
+ if (!missed && !falseAlarm) {
+   tips.push('Модель Б верно распознала все сообщения итогового набора. В свободном эксперименте проверьте её на двух новых вымышленных примерах: срочном обычном уведомлении и подозрительном запросе без признаков срочности.');
+ }
+ const changedIndex = b.rows.findIndex((row,i) => row.pred !== a.rows[i].pred);
+ if (changedIndex >= 0) {
+   const changed = b.rows[changedIndex];
+   tips.push('Сравните решения для сообщения «'+changed.t+'»: модель А — «'+label(a.rows[changedIndex].pred)+'», модель Б — «'+label(changed.pred)+'». Эталон — «'+label(changed.y)+'». В выводе укажите, какая модель распознала его верно, и предложите объяснение с опорой на разметку.');
+ } else {
+   tips.push('Обе модели одинаково классифицировали каждое итоговое сообщение. Сравните их численные прогнозы в свободном эксперименте и запишите, различаются ли значения при одинаковом решении.');
+ }
+ return tips;
+}
+function recommendationsPanel(result) {
+ return '<section><h2>Рекомендации по итогам</h2><ol>'+resultRecommendations(result).map(tip=>'<li><p>'+esc(tip)+'</p></li>').join('')+'</ol></section>';
+}
+function matrixPanel(r,id){
+ const names={validation:'Проверка модели А',finalA:'Итоговая модель А',finalB:'Итоговая модель Б'};
+ return '<section class="modeltest explore no-print"><h3>'+names[id]+' — исследуй ошибки</h3><p class="mini muted">Нажми на ячейку, чтобы отобрать сообщения соответствующего типа.</p><div class="matrix">'+[['tn','Обычное распознано','ok'],['fp','Ложная тревога','err'],['fn','Пропуск угрозы','err'],['tp','Угроза обнаружена','ok']].map(([k,label,c])=>'<button class="'+c+'" data-matrix="'+id+','+k+'" aria-pressed="false"><strong>'+r[k]+'</strong>'+label+'</button>').join('')+'</div><div id="filter-'+id+'" class="filter-result" aria-live="polite">Выбери ячейку матрицы.</div></section>';
+}
+function probePanel(){
+ return '<section class="explore no-print"><h3>Свободный эксперимент</h3><p class="mini muted">После итогового теста можно проверить обе модели на своём вымышленном сообщении. Это не изменит результаты итогового теста или данные обучения. Не вводи реальные письма и личные данные.</p><label for="probeText">Учебное сообщение (до 300 символов)</label><textarea id="probeText" maxlength="300" placeholder="Например: срочно уточните время занятия.">'+esc(st.probeText||'')+'</textarea><div class="actions"><button class="primary" id="probeRun">Сравнить прогнозы А и Б</button></div><div id="probeResult" aria-live="polite">'+(st.probeResult?probeResult(st.probeText):'')+'</div></section>';
+}
+function probeResult(t){
+ const a=st.A.predict(t),b=st.B.predict(t);
+ return featureChips(t)+'<div class="stats">'+[['А',a],['Б',b]].map(([n,p])=>'<div class="stat"><small>Модель '+n+'</small><b>'+pct(p)+'</b><span class="'+(p>=.5?'bad':'good')+'">'+label(p>=.5?1:0)+'</span></div>').join('')+'</div><p class="mini muted">Проценты — выходы учебных моделей, не подтверждение безопасности и не калиброванные вероятности реальной угрозы.</p>';
+}
+function bindInteractive(){
+ if($('probeRun'))$('probeRun').onclick=()=>{const t=$('probeText').value.trim().slice(0,300);if(!t){$('probeResult').textContent='Введи вымышленное сообщение.';return}st.probeText=t;st.probeResult=true;$('probeResult').innerHTML=probeResult(t);};
+ root.querySelectorAll('[data-inspect]').forEach(b=>b.onclick=()=>{if(st.busy)return;const [g,i]=b.dataset.inspect.split(',');st.inspect[g+i]=!st.inspect[g+i];render();});
+ if($('featureExample'))$('featureExample').onchange=e=>{let t=warm[+e.target.value].t;$('featureResult').innerHTML='<p>'+esc(t)+'</p>'+featureChips(t);};
+ if($('lossSlider'))$('lossSlider').oninput=e=>{let m=st.step===2?st.A:st.B,i=+e.target.value;if(!m)return;$('lossPlot').innerHTML=lossSvg(m.losses,i);$('lossValue').textContent='Эпоха '+(i===0?1:i*30)+': '+m.losses[i].toFixed(4);};
+ root.querySelectorAll('[data-matrix]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.matrix.split(',');let r=id==='validation'?st.validation:id==='finalA'?st.final.a:st.final.b;let rows=r.rows.filter(d=>({tn:d.y===0&&d.pred===0,fp:d.y===0&&d.pred===1,fn:d.y===1&&d.pred===0,tp:d.y===1&&d.pred===1})[k]);root.querySelectorAll('[data-matrix]').forEach(x=>{if(x.dataset.matrix.startsWith(id+','))x.setAttribute('aria-pressed',String(x===b))});$('filter-'+id).innerHTML=rows.length?rows.map(d=>'<article class="message"><p>'+esc(d.t)+'</p><span class="mini">Эталон: '+label(d.y)+' • модель: '+label(d.pred)+' • оценка '+pct(d.p)+'</span>'+featureChips(d.t)+'</article>').join(''):'В этой категории нет сообщений.';});
+}
+function answer(q){
+ q=q.toLowerCase().trim();
+ if(/сейчас|дальше|начать|делать|задани|помоги|подсказ/.test(q)){
+  if(st.step===0)return 'Размечено '+Object.keys(st.warm).length+' из 3 писем. '+stageTips[0];
+  if(st.step===1)return (st.hyp.trim().length>5?'Гипотеза записана. ': 'Запиши короткое проверяемое предположение. ')+stageTips[1];
+  if(st.step===2)return 'Размечено '+Object.keys(st.labels).length+' из 8. '+(st.A?'Модель А уже обучена: перейди к проверке.':'Заверши разметку, затем нажми «Обучить модель А».');
+  if(st.step===3)return st.final?'Финальная проверка завершена. Открой отчёт.':st.B?'Модель Б готова, запусти сравнение на закрытой выборке.':st.validation?'Проверь матрицу ошибок: найдено '+st.validation.fp+' ложных тревог и '+st.validation.fn+' пропусков. Запиши причину и дополни данные.':'Запусти проверку модели А на восьми новых сообщениях.';
+  return 'Сравни показатели, запиши вывод и пример из будущей профессии, затем сохрани отчёт.';
+ }
+ if(/ответ|правильн|скажи|реши|готовое/.test(q)&&!(/как.*объяс|правильн.*решени/.test(q)))return 'Я не буду размечать письма за тебя. Посмотри, что просит отправитель, есть ли запрос секретных данных и можно ли проверить информацию независимо.';
+ if(/фишинг|мошеннич|обман/.test(q))return 'Фишинг — попытка обманом получить секретные данные или заставить человека совершить опасное действие. Оцени не отдельное слово, а цель и контекст сообщения.';
+ if(/сроч|признак/.test(q))return 'Признак — характеристика текста, например срочность или запрос пароля. Срочное уведомление может быть обычным. Проверь сочетание признаков в сканере и не приравнивай их к доказательству.';
+ if(/гипотез|предполож/.test(q))return 'Гипотеза — проверяемое предположение. Построй фразу «Если в данных есть …, то модель …». Затем проверь её на новых письмах и сравни результаты.';
+ if(/нейросет|нейрон|вес|обучен|эпох|потер/.test(q))return 'Нейросеть получает 9 числовых признаков, обрабатывает их 8 скрытыми нейронами и выдаёт оценку угрозы. При обучении сравнивает ответы с метками и меняет веса. Эпоха — один проход по примерам. График показывает ошибку обучения, а не качество на новых данных.';
+ if(/ложн|тревог/.test(q))return 'Ложная тревога: обычное сообщение ошибочно помечено как подозрительное. Нажми на соответствующую ячейку матрицы, чтобы исследовать примеры.';
+ if(/пропуск/.test(q))return 'Пропуск угрозы: подозрительное сообщение ошибочно признано обычным. Это риск для защиты, поэтому число пропусков важно рассматривать отдельно.';
+ if(/улучш|ошиб|провер|тест|выборк/.test(q))return 'Выясни, какие примеры представлены недостаточно разнообразно; скорректируй разметку или добавь новые учебные примеры. Проверочный набор не используй для обучения. Итоговый набор должен оставаться закрытым до сравнения.';
+ if(/результ|вывод|сравн|точност|довер/.test(q)){
+  if(st.final)return 'На общем наборе А: '+st.final.a.correct+' из '+st.final.a.total+', Б: '+st.final.b.correct+' из '+st.final.b.total+'. Сравни также ложные тревоги и пропуски. Даже высокое качество на 12 синтетических письмах не доказывает надёжность в реальном мире.';
+  return 'Сравни число правильных решений, ложных тревог и пропущенных угроз. Не путай уменьшение ошибки обучения с качеством на неизвестных сообщениях.';
+ }
+ if(/отч[её]т|сохран|печать|балл|оценк/.test(q))return 'На последнем этапе заполни паспорт исследования. Затем скачай текстовый отчёт или сертификат в PDF.';
+ return 'Я могу помочь с текущим заданием, фишингом, нейросетью, гипотезой, обучением, ошибками и отчётом. '+stageTips[st.step];
+}
+function renderMentor(){
+ if(st.chat.length===0)st.chat.push({who:'Нейро',text:stageTips[st.step]});
+ if(st.lastMentorStep!==st.step){if(st.lastMentorStep!==undefined)st.chat.push({who:'Нейро',text:stageTips[st.step]});st.lastMentorStep=st.step;}
+ $('mentorStage').textContent=(st.step+1)+'П · '+names[st.step];
+ $('mentor').dataset.mood=['curious','curious','work','work','happy'][st.step];
+ $('chatlog').innerHTML=st.chat.slice(-30).map(x=>'<div class="bubble '+(x.who==='Вы'?'user':'')+'"><small>'+x.who+'</small>'+esc(x.text)+'</div>').join('');
+ $('chatlog').scrollTop=$('chatlog').scrollHeight;
+ $('quick').innerHTML=prompts[st.step].map(q=>'<button type="button" data-ask="'+esc(q)+'">'+esc(q)+'</button>').join('');
+ $('quick').querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>ask(b.dataset.ask));
+ $('hintcount').textContent='Запросов помощи: '+st.hints;
+}
+function mentorAdd(text){st.chat.push({who:'Нейро',text});renderMentor();}
+function ask(q){q=String(q).trim().slice(0,180);if(!q)return;st.hints++;st.chat.push({who:'Вы',text:q},{who:'Нейро',text:answer(q)});if(st.chat.length>60)st.chat=st.chat.slice(-60);renderMentor();}
+$('askForm').onsubmit=e=>{e.preventDefault();ask($('question').value);$('question').value='';};
+$('mentorToggle').onclick=()=>{const open=$('mentor').classList.toggle('open');$('mentorToggle').setAttribute('aria-expanded',String(open));$('mentorToggle').textContent=open?'Свернуть':'Чат';};
+
+$('reset').onclick=()=>{if(st.busy)return;if(confirm('Начать новый эксперимент? Текущие результаты будут удалены.')){st=init();render();window.scrollTo(0,0)}};
+if(location.hash.startsWith('#cert='))openSharedCertificate();else render();
+</script></body></html>
